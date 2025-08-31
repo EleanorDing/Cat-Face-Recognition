@@ -1,0 +1,109 @@
+*{
+    font-family: Arial, sans-serif;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+.bg{
+    width: 100%;
+
+    background: #f4f4f4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.container{
+    max-width: 1000px;
+    margin: 50px auto;
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+ h1 {
+     text-align: center;
+     font-size: 24px;
+     margin-bottom: 30px;
+     color: #7e5a4d;
+ }
+
+ .upload-inf{
+     background-color: #f4f4f4;
+     padding: 10px;
+     margin-bottom: 10px;
+     border-radius: 10px;
+ }
+
+.form-group{
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.form-group label{
+    margin-top: 10px;
+    font-size: 16px;
+    margin-bottom: 8px;
+    display: block;
+    text-align: left;
+    text-indent: 1.4em;
+}
+
+.form-group input, .form-group textarea{
+    width: 80%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+    text-align: left;
+}
+
+.form-group input[type="file"]{
+    background-color: white;
+    width: 80%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.form-group button{
+    background-color: #7e5a4d;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 20px;
+}
+
+.form-group button:hover {
+     background-color: #a77b5b;
+}
+
+.nav-container{
+    background-color: #ad9987;
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 20px;
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.nav-logo{
+    width: 200px;
+    height: 100px;
+    object-fit: contain;
+    vertical-align: middle;
+}
