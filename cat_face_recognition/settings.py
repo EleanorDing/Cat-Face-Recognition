@@ -21,7 +21,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-nq^tr=o+2_mg$9xh&bhr8c@fv202o=gvgbx8412veep4$*_j^f'
+SECRET_KEY = os.environ['DJANGO_SECRET_KEY']
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -87,7 +87,7 @@ DATABASES = {
         'NAME': os.getenv('POSTGRES_DB', 'catdb'),
         'USER': os.getenv('POSTGRES_USER', 'root'),
         'PASSWORD': os.getenv('POSTGRES_PASSWORD', 'root'),
-        'HOST': 'db',
+        'HOST': os.getenv('POSTGRES_HOST', 'db'),
         'PORT': 5432,
     }
 }

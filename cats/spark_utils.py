@@ -26,11 +26,17 @@ def generate_summary_and_radar(comments):
     }}
     """
 
+    app_id = os.getenv('SPARK_APP_ID')
+    api_key = os.getenv('SPARK_API_KEY')
+    api_secret = os.getenv('SPARK_API_SECRET')
+    if not all((app_id, api_key, api_secret)):
+        raise RuntimeError('请在 .env 中配置 SPARK_APP_ID、SPARK_API_KEY 和 SPARK_API_SECRET')
+
     spark = ChatSparkLLM(
         spark_api_url='wss://spark-api.xf-yun.com/v1.1/chat',
-        spark_app_id='528a5484',
-        spark_api_key='40ec2e7c37626bc3467e5b57b37fb9b3',
-        spark_api_secret='M2I2NDYyZmQ1YWQ5ZGJmZGVkMGJjZWZl',
+        spark_app_id=app_id,
+        spark_api_key=api_key,
+        spark_api_secret=api_secret,
         spark_llm_domain='lite',
     )
     response = spark.generate([[
