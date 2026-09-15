@@ -3,6 +3,7 @@
 .idea/
 __pycache__/
 *.py[cod]
+Thumbs.db
 db.sqlite3
 media/
 staticfiles/
