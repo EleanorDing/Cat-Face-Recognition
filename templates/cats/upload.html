@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewpoint" content="width=device-width, initial-scale=1.0">
+    <title>猫脸识别 - 上传图片</title>
+    <link rel="stylesheet" href="../../static/css/upload.css" />
+    <style>
+        .nav-container{
+            background-color: #ad9987;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 20px;
+        }
+        
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .nav-logo{
+            width: 200px;
+            height: 100px;
+            object-fit: contain;
+            vertical-align: middle;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<nav class="nav-container">
+    <div class="nav-brand">
+        <img src="../../static/img/brand.png" alt="Logo" class="nav-logo">
+    </div>
+</nav>
+
+<div class="bg">
+    <div class="container">
+        <h1>上传猫照 进行匹配</h1>
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="upload-inf">
+
+                <div class="form-group">
+                    <label for="image">图片：</label>
+                        {{ form.image }}
+                </div>
+
+                <div class="form-group">
+                    <label for="name">名称：</label>
+                    {{ form.name }}
+                </div>
+
+                <div class="form-group">
+                    <label for="comment">评论：</label>
+                    {{ form.comment }}
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <button type="submit">上传</button>
+            </div>
+         </form>
+    </div>
+</div>
+</body>
+</html>

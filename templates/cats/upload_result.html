@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewpoint" content="width=device-width, initial-scale=1.0">
+    <title>匹配结果</title>
+    <link rel="stylesheet" href="../../static/css/upload_result.css" />
+</head>
+<body>
+
+<div class="all">
+    <div class="card">
+        <h1>上传成功！</h1>
+        <p><strong>匹配结果：</strong></p>
+        <div class="container">
+            {% for cat_image, similarity in similarities %}
+                {% if similarity >= 0.0 %}
+                    <div class="cat-item">
+                        <div class="cat-image">
+                            <img src="{{ cat_image.image.url }}" alt="猫图" width="200">
+                        </div>
+                                
+                        <div class="cat-info">
+                            <p><strong>名称：</strong>{{ cat_image.name }}</p>
+                            <p><strong>相似度：</strong>{{ similarity }} </p>
+                            <!-- 修改总评显示部分 -->
+                            {% if cat_image.name %}
+                            <p><strong>总评：</strong>{{ cat_image.profile.summary }}</p>
+                            <div class="radar-box">
+                                <span class="radar-trigger">查看雷达图 ↗</span>
+                                <div class="radar-chart" 
+                                     data-radar='{{ cat_image.profile.radar|force_escape }}'></div>
+                            </div>
+                            {% endif %}
+                            
+                        
+                            <div class="cat-comment">
+                                <p class="comment"><strong>评论：</strong>
+                                    {{ cat_image.comment }}
+                                </p>
+                                <a href="javascript:void(0);" class="read-more">展开全文</a>
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+    
+        <div class="title-right">
+            <button onclick="window.location.href='/cats/upload/'">上传更多图片</button>
+        </div>
+    </div>
+</div>
+
+
+{# js我是真看不懂啊，应该还能再整整，不敢动 #}
+<script>
+        // 初始化时检查是否需要展开按钮
+        document.querySelectorAll('.cat-comment').forEach(commentContainer => {
+            const comment = commentContainer.querySelector('.comment');
+            
+            // 通过滚动高度判断是否需要展开
+            const needsExpand = comment.scrollHeight > comment.clientHeight;
+            
+            if (needsExpand) {
+                commentContainer.classList.add('needs-expand');
+                const button = commentContainer.querySelector('.read-more');
+                button.style.display = 'inline-block';
+                
+                button.addEventListener('click', function() {
+                    comment.classList.toggle('expanded');
+                    button.textContent = comment.classList.contains('expanded') 
+                        ? '收起' 
+                        : '展开全文';
+                    
+                    // 展开后再次检查是否需要按钮
+                    if (comment.classList.contains('expanded')) {
+                        commentContainer.classList.remove('needs-expand');
+                    }
+                });
+            }
+        });
+</script>
+
+<script>
+    document.querySelectorAll('.read-more').forEach(function(button) {
+        button.addEventListener('click', function() {
+            const commentContainer = button.closest('.cat-comment');
+            commentContainer.classList.toggle('expanded');
+            button.textContent = commentContainer.classList.contains('expanded') ? '收起' : '展开全文';
+        });
+    });
+</script>
+
+<!-- 添加图表库 -->
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.2/dist/echarts.min.js"></script>
+
+<script>
+// 雷达图渲染
+document.querySelectorAll('.radar-trigger').forEach(trigger => {
+    const chartBox = trigger.nextElementSibling;
+
+    trigger.addEventListener('mouseover', function() {
+        const radarData = JSON.parse(chartBox.dataset.radar);
+        renderRadar(chartBox, radarData);
+        chartBox.style.display = 'block';
+    });
+
+    trigger.addEventListener('mouseout', () => {
+        chartBox.style.display = 'none';
+    });
+});
+
+function renderRadar(container, data) {
+    // 数据校验和转换
+    const validData = {
+        "外貌": parseInt(data.外貌) || 5,
+        "性格": parseInt(data.性格) || 5,
+        "活跃度": parseInt(data.活跃度) || 5,
+        "亲和力": parseInt(data.亲和力) || 5,
+        "特别之处": parseInt(data.特别之处) || 5
+    };
+
+    const chart = echarts.init(container);
+    const option = {
+        radar: {
+            indicator: Object.keys(validData).map(name => ({ 
+                name, 
+                max: 10 
+            }))
+        },
+        series: [{
+            type: 'radar',
+            data: [{ value: Object.values(validData) }],
+            areaStyle: { opacity: 0.3 }  // 添加视觉效果
+        }]
+    };
+    chart.setOption(option);
+}
+</script>
+
+</body>
+</html>
